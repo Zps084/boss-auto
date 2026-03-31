@@ -1,0 +1,161 @@
+/* 注入到 Boss 直聘网页的专业样式体系 */
+
+/* 职位卡片高亮标记 */
+.boss-ai-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    cursor: help;
+    backdrop-filter: blur(4px);
+}
+.boss-ai-loading { background: rgba(243, 156, 18, 0.9); }
+.boss-ai-high { background: rgba(46, 204, 113, 0.9); }
+.boss-ai-mid { background: rgba(241, 196, 15, 0.9); color: #333; }
+.boss-ai-low { background: rgba(231, 76, 60, 0.9); }
+
+.boss-ai-badge .tooltip {
+    visibility: hidden;
+    width: 220px;
+    background-color: rgba(30,30,30,0.95);
+    color: #fff;
+    text-align: left;
+    border-radius: 8px;
+    padding: 10px;
+    position: absolute;
+    z-index: 999;
+    bottom: 130%; 
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    font-weight: normal;
+    pointer-events: none;
+    line-height: 1.5;
+}
+.boss-ai-badge:hover .tooltip { visibility: visible; opacity: 1; }
+
+/* 网页端可视化控制大盘 (Premium Glassmorphism) */
+#boss-pro-panel {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 340px;
+    height: 480px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 210, 177, 0.15), 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    z-index: 9999999;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#boss-pro-panel.minimized {
+    transform: translateY(calc(100% - 60px));
+}
+
+#boss-pro-header {
+    background: linear-gradient(135deg, #00d2b1 0%, #00b498 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+#boss-pro-header .title {
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#boss-pro-header .status-indicator {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    font-weight: 500;
+}
+
+#boss-pro-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+}
+
+#boss-pro-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.boss-pro-btn {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.boss-pro-btn.start {
+    background: linear-gradient(135deg, #00d2b1, #00b498);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,210,177,0.3);
+}
+.boss-pro-btn.start:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,210,177,0.4); }
+.boss-pro-btn.start:active { transform: translateY(0); }
+
+.boss-pro-btn.stop {
+    background: #fff;
+    color: #e74c3c;
+    border: 1px solid #ffdbd7;
+}
+.boss-pro-btn.stop:hover { background: #fff5f4; }
+.boss-pro-btn.stop:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#boss-pro-logger {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.6;
+}
+#boss-pro-logger .log-item {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e2e8f0;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+}
+#boss-pro-logger .log-time { color: #94a3b8; margin-right: 6px; }
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

@@ -1,0 +1,86 @@
+<!-- popup.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Boss直聘 AI 全自动机器人</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="../lib/pdf.min.js"></script>
+</head>
+<body>
+  <div class="container" style="width: 420px;">
+    <header>
+      <h1>Boss AI 自动化机器人 🤖</h1>
+      <p class="subtitle">解放双手，自动过滤、投递与回复</p>
+    </header>
+
+    <main>
+      <!-- 基础设置 (商业化版本：已将 API 及模型配置隐匿硬编码至插件底层，故屏蔽 UI 面板对客露出) -->
+
+      <!-- 求职意向与阈值 -->
+      <section class="card" id="intent-section">
+        <h2>🛠️ 个人画像与硬性求职边界</h2>
+        
+        <div id="parse-resume-box" style="background: rgba(46, 204, 113, 0.1); border: 2px dashed #2ecc71; padding: 10px; border-radius: 6px; text-align: center; margin-bottom: 12px; cursor: pointer; transition: all 0.3s;">
+            <input type="file" id="resume-file" accept=".pdf" hidden />
+            <div style="font-weight:bold; color: #27ae60; margin-bottom: 4px; font-size:13px;">📄 点击此处：上传 PDF 简历自动填表</div>
+            <div style="font-size: 11px; color: #2c3e50;" id="parse-status">由 AI 帮您提炼出下方所有的“核心痛点”和“参数下限”</div>
+        </div>
+
+        <div class="form-group">
+          <label>目标岗位方向</label>
+          <input type="text" id="target-job" placeholder="例如: 前端开发" />
+        </div>
+        
+        <div class="form-group">
+          <label>可接受的工作类型 (多选框)</label>
+          <div style="display:flex; gap:10px; font-size:12px; margin-top:2px;" id="job-type-boxes">
+            <label><input type="checkbox" value="全职" />全职</label>
+            <label><input type="checkbox" value="实习" />实习</label>
+            <label><input type="checkbox" value="兼职" />兼职</label>
+            <label><input type="checkbox" value="外包" />外包</label>
+          </div>
+        </div>
+
+        <div class="form-group" style="display:flex; gap:10px;">
+            <div style="flex:1;">
+                <label>期望薪资描述</label>
+                <input type="text" id="target-salary" placeholder="如: 15-20k(14薪)" />
+            </div>
+            <div style="flex:1;">
+                <label>绝对最低薪资 (数)</label>
+                <input type="number" id="min-accept-salary" placeholder="例: 10 (低于淘汰)" />
+            </div>
+        </div>
+
+        <div class="form-group">
+          <label>您的核心技术亮点 (AI会根据此打分)</label>
+          <textarea id="intent-text" rows="2" placeholder="填写掌握的技术栈等..."></textarea>
+        </div>
+        
+        <button class="btn btn-secondary" id="save-intent-btn">💾 保存以上意向条件</button>
+      </section>
+
+      <!-- 自动化控制台 -->
+      <section class="card" id="automation-section" style="border: 2px solid var(--primary-color);">
+        <h2>🚀 AI 操控大盘 (网页端) 开关</h2>
+        <div class="form-group" style="margin-bottom:6px;">
+          <label>AI得多少分以上才投递 (0-100)</label>
+          <input type="number" id="min-score" value="70" />
+        </div>
+        <div style="display: flex; gap: 6px; flex-direction: column;">
+          <label style="display: flex; align-items: center; gap: 8px; font-weight: bold;">
+            <input type="checkbox" id="auto-apply-switch" style="width:16px;height:16px;" />
+            允许机器在列表页面进行自动打分和滑动
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-weight: bold;">
+            <input type="checkbox" id="auto-reply-switch" style="width:16px;height:16px;" />
+            允许聊天区进行未读消息自动回复
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Boss直聘 AI 助手",
+  "version": "1.0",
+  "description": "基于大模型(Qwen/Kimi)构建的智能求职辅助插件。支持自动简历解析、智能职位打分、定制化打招呼与回复生成。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.zhipin.com/*",
+    "*://*.dashscope.aliyuncs.com/*",
+    "https://api.moonshot.cn/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.zhipin.com/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
